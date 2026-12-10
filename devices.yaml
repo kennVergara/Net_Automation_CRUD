@@ -1,0 +1,16 @@
+devices:
+  - name: R1
+    device_type: cisco_ios
+    host: 192.168.56.11
+    username: admin
+    password: secret
+  - name: R2
+    device_type: cisco_ios
+    host: 192.168.56.12
+    username: admin
+    password: secret
+  - name: SW1
+    device_type: cisco_ios
+    host: 192.168.56.13
+    username: admin
+    password: secret

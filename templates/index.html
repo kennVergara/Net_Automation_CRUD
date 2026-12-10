@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab Console</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Lab Console</h1>
+    <p>Network automation for your EVE-NG routers and switch</p>
+  </header>
+  <main>
+    <aside>
+      <div class="head"><h2>Devices</h2><button id="refresh" class="link" type="button">Refresh status</button></div>
+      <div id="devices"></div>
+      <div class="row"><button id="all" class="link" type="button">Select all</button><button id="none" class="link" type="button">Select none</button></div>
+      <h2 class="gap">Recent activity</h2>
+      <ul id="log"><li class="empty">Nothing run yet.</li></ul>
+    </aside>
+    <section class="work">
+      <div class="tabs" id="tabs" role="tablist" aria-label="Operation type"></div>
+      <div class="panel">
+        <div id="actions" class="actions" role="radiogroup" aria-label="Action"></div>
+        <form id="form" autocomplete="off"></form>
+        <p class="label">Commands that will be sent</p>
+        <pre id="preview" class="preview"></pre>
+        <div class="row">
+          <button id="run" class="primary" type="button">Run on selected devices</button>
+          <span id="why" class="why" role="status"></span>
+        </div>
+        <p class="tip">Tip: press Ctrl+Enter to run.</p>
+      </div>
+      <div class="head"><h2>Results</h2><button id="clear" class="link" type="button">Clear results</button></div>
+      <div id="results" aria-live="polite"><p class="empty">Choose devices and an action, then run it. Output from each device appears here.</p></div>
+    </section>
+  </main>
+  <dialog id="confirm">
+    <form method="dialog">
+      <h2>Confirm removal</h2>
+      <p id="confirmText"></p>
+      <pre id="confirmCmds" class="preview"></pre>
+      <div class="row end"><button value="cancel" autofocus>Cancel</button><button value="ok" class="danger">Yes, remove it</button></div>
+    </form>
+  </dialog>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+netauto-env/
+__pycache__/
+backups/
+*.pyc
